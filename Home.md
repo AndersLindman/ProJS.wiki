@@ -90,6 +90,34 @@ The above example uses the composite CaptionImage object (modified with `this.im
 
 [Component demo](http://jsfiddle.net/Lcpvboum/)
 
+The first example doesn't use the event listener functionality in `Component`. In this second example the `on()`, `off()` and `updateView()` methods are used to make the alert box only appear for the first click on the image:
+
+    ClickableImage = o(Component);
+    ClickableImage.constructor = function() {
+        var clickable = this;
+        var ci = this.captionImage;
+        ci.image.addEventListener('click', function(event) {
+            clickable.updateView('click', event);
+        });
+        this.element = ci.element;
+    };
+    
+    // Using the component
+    
+    var ci = o(CaptionImage, {
+        src:'http://s21.postimg.org/auf9hzc4n/energy_arc.jpg',
+        caption:'Energy arc. Wikimedia Commons. (Click on image)'
+    });
+    var clickable = o(ClickableImage, {captionImage:ci});
+    var oneTime = function(event) {
+        alert('Clicked on image. (only shown once) ' + event);
+        clickable.off(oneTime);    
+    };
+    clickable.on('click', oneTime);
+    c(clickable, document.body);
+
+[Component demo with event listener](http://jsfiddle.net/wgjz7Lkz/)
+
 # Constructors
 
 ## Constructor Chaining
