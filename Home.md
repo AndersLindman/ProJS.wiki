@@ -1,0 +1,132 @@
+# Introduction
+
+ProJS is a tiny JavaScript framework for object and component prototyping. It uses pure object prototyping instead of class-based inheritance (no need for class.prototype) and ordinary JavaScript variables for referencing DOM elements (no need for document.querySelector or document.getElementById).
+
+# Hello world
+
+The [Hello world](http://en.wikipedia.org/wiki/%22Hello,_World!%22_program) program in ProJS is:
+
+`c('span', document.body, null, 'Hello world');`
+
+[Hello world demo](http://jsfiddle.net/2vkekr71/)
+
+# Creating elements
+
+HTML elements are created with the `c()` function, with up to four arguments:
+
+`c(tag, parent, className, text)`
+
+## Ordinary HTML elements
+
+To create plain elements, like a div, `tag` is the only argument needed:
+
+`var div = c('div');`
+
+The `text` argument is added as the `innerHTML` for the element. Since `text` is the fourth argument, the unused arguments need to be set to null (or any false value):
+
+`var span = c('span', null, null, 'Some text');`
+
+The `parent` argument allows elements to be added to a parent element. For example to add the span to the div:
+
+`var span = c('span', div, null, 'Some text');` 
+
+The `className` argument sets the CSS class for the element:
+
+`var span = c('span', div, 'big-text', 'Some text');` 
+
+## Adding already created element to parent
+
+If an already created element needs to be added to a parent element, the `c()` function is called with that element as the first argument instead of a tag name:
+
+`c(span, div);`
+
+## Composite elements
+
+The `o()` function in ProJS allows composite elements to be written as prototype objects. A `constructor()` function generates the composite element by setting it to `this.element`:
+
+    CaptionImage = {};
+    CaptionImage.constructor = function() {
+       var compIm = c('div');
+       var div = c('div', compIm);
+       var image = c('img', div, 'image');
+       image.src = this.src;
+       div = c('div', compIm);
+       var caption = c('span', div, 'caption', this.caption);
+       this.element = compIm;    
+    };
+
+And to use the composite element the `o()` function creates an object from the prototype CaptionImage object:
+
+    var ci = o(CaptionImage, {
+        src:'http://s9.postimg.org/f1hvyh28f/James_Webb_Mirror.jpg',
+        caption:'James Webb Space Telescope mirror. Wikimedia Commons.'
+    });
+    c(ci, document.body);
+
+[Composite element demo](http://jsfiddle.net/g702L0po/)
+
+# Components
+
+JavaScript components in ProJS are written by using the `Component` prototype object which has methods for event listeners:
+
+    ClickableImage = o(Component);
+    ClickableImage.constructor = function() {
+        var ci = this.captionImage;
+        ci.image.addEventListener('click', function(event) {
+            alert('Clicked on image. ' + event);
+        });
+        this.element = ci.element;
+    };
+
+The above example uses the composite CaptionImage object (modified with `this.image = image`). Here is an example of using the component ClickableImage:
+
+    var ci = o(CaptionImage, {
+        src:'http://s21.postimg.org/auf9hzc4n/energy_arc.jpg',
+        caption:'Energy arc. Wikimedia Commons. (Click on image)'
+    });
+    var clickable = o(ClickableImage, {captionImage:ci});
+    c(clickable, document.body);
+
+
+[Component demo](http://jsfiddle.net/Lcpvboum/)
+
+# Constructors
+
+## Constructor Chaining
+
+Constructors in ProJS can be chained by calling inherited prototype objects' constructors:
+
+    Person = {}
+    Person.constructor = function() {
+        alert('Constructor for Person called.');
+    };
+    
+    // Employee inherits from Person
+    Employee = o(Person);
+    Employee.constructor = function() {
+        Person.constructor.call(this);
+        alert('Constructor for Employee called.');
+    };
+    
+    // Testing constructor chaining
+    var joe = o(Employee);
+
+Notice that when this constructor chaining example is run, the constructor for `Person` is called twice. The first call to `Person.constructor()` happens in `Employee = o(Person);`. This is object prototyping instead of class instantiation. The prototypes `Person` and `Employee` are ordinary objects and the capitalization of the names is just to indicate that these objects are used as prototypes.
+
+[Constructor chaining demo](http://jsfiddle.net/dn85sfyy/)
+
+## Passing arguments to constructors
+
+In ProJS arguments to constructors can be added in the call to `o()`:
+
+    var alice = o(Employee, {firstName:'Alice', lastName:'Johnson'});
+
+If this was classical object-oriented programming with classes this would break encapsulation. ProJS uses pure object prototyping without classes and a different design principle than class-based inheritance.
+
+# Licensing
+
+ProJS is license and copyright free.
+
+# Source
+
+[The ProJS source](https://github.com/AndersLindman/ProJS/blob/master/js/projs.js)
