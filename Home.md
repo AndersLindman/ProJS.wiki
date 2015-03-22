@@ -147,9 +147,11 @@ Notice that when this constructor chaining example is run, the constructor for `
 
 In ProJS arguments to constructors can be added in the call to `o()`:
 
-    var alice = o(Employee, {firstName:'Alice', lastName:'Johnson'});
+    var bob = o(Person, {name:'Bob'});
+    var alice = o(Person, {firstName:'Alice', lastName:'Johnson'});
+    var miles = o(Employee, {firstName:'Agent', lastName:'Smith', department:'Cyberdyne'});
 
-If this was classical object-oriented programming with classes this would break encapsulation. ProJS uses pure object prototyping without classes and a different design principle than class-based inheritance.
+If this was classical object-oriented programming with classes this would break encapsulation. ProJS uses pure object prototyping without classes and a different design principle than class-based inheritance. Instead of the arguments being given to the constructor they are added directly as attributes to the constructed object.
 
 # Licensing
 
