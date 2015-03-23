@@ -167,6 +167,12 @@ Events in ProJS can be any JavaScript type or object. In the color picker exampl
 
 [Demo of the color picker component](http://jsfiddle.net/aq4hjcp0/)
 
+# Event hub
+
+The `Hub` component decouples components from each other. Instead of each component having to know about other components and elements it can send and receive events directly to and from the `Hub`. For example a message list can listen to `chat-message` events from the `Hub` and other components can send `chat-message` events to the `Hub`.
+
+[Chat demo using the event hub](http://jsfiddle.net/1v4op6Ln/)
+
 # Licensing
 
 ProJS is license and copyright free.
