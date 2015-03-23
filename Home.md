@@ -155,7 +155,7 @@ If this was classical object-oriented programming with classes this would break 
 
 # Custom events
 
-Components in ProJS can handle events or arbitrary types. Event types are identified with a type name and are sent to event listeners with the `updateView()` method. It's slightly different than the ordinary model-view-controller (MVC) design pattern. Each component in ProJS can be a model, view and/or controller. The view for a component is the surroundings that is connected to it through the `on()` method.
+Components in ProJS can handle events or arbitrary types. Event types are identified with a type name and are sent to event listeners with the `updateView()` method. It's slightly different than the ordinary model-view-controller (MVC) design pattern. Each component in ProJS can be a model, view and/or controller. The view for a component is the surroundings that are connected to it through the `on()` method.
 
 To use a custom event type, simply use a different name than the standard event type names in JavaScript. In this example an event type called `color-change` is used in a color picker component:
 
