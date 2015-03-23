@@ -153,6 +153,20 @@ In ProJS arguments to constructors can be added in the call to `o()`:
 
 If this was classical object-oriented programming with classes this would break encapsulation. ProJS uses pure object prototyping without classes and a different design principle than class-based inheritance. Instead of the arguments being given to the constructor they are added directly as attributes to the constructed object.
 
+# Custom events
+
+Components in ProJS can handle events or arbitrary types. Event types are identified with a type name and are sent to event listeners with the `updateView()` method. It's slightly different than the ordinary model-view-controller (MVC) design pattern. Each component in ProJS can be a model, view and/or controller. The view for a component is the surroundings that is connected to it through the `on()` method.
+
+To use a custom event type, simply use a different name than the standard event type names in JavaScript. In this example an event type called `color-change` is used in a color picker component:
+
+    function clicked() {
+        picker.updateView('color-change', this.style.backgroundColor);
+    }
+
+Events in ProJS can be any JavaScript type or object. In the color picker example the event is a string with an RGB value.
+
+[Demo of the color picker component](http://jsfiddle.net/aq4hjcp0/)
+
 # Licensing
 
 ProJS is license and copyright free.
