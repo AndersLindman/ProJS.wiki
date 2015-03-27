@@ -234,7 +234,7 @@ The `Component` prototype object has methods for sending and receiving custom ev
 
 Purpose | Example
 --- | ---
-Create object | `o(Component)` 
+Create component | `o(Component)` 
 Send event | `component.updateView('some-event-type', anyObject)`
 Receive events | `component.on('event-type', listenerFunction)`
 Stop receiving events | `component.off(someListenerFunction)`
