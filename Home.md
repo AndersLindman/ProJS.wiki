@@ -171,7 +171,7 @@ Events in ProJS can be any JavaScript type or object. In the color picker exampl
 
 When many event types and objects are used in an application, asserted objects make it easier to manage how objects and event types are connected to each other. An asserted object only needs to communicate with other asserted objects via events, without having any knowledge about the other asserted objects. This decouples asserted objects from each other.
 
-Asserted objects in ProJS inherit the `Asserted` prototype object. Event types and asserted objects are registered with the `Assert.register()` method together with assertion types `'sends'`, `’receives’` or `'io'`. The `'io'` type asserts that an object both receives and sends the specified event type. The arguments for `Assert.register()` are arrays in the form `[eventType, assertedObject, assertionType]`.
+Asserted objects in ProJS inherit the `Asserted` prototype object. Event types and asserted objects are registered with the `Assert.register()` method together with assertion types `'sends'`, `'receives'` or `'io'`. The `'io'` type asserts that an object both receives and sends the specified event type. The arguments for `Assert.register()` are arrays in the form `[eventType, assertedObject, assertionType]`.
 
 Example:
 
@@ -196,7 +196,74 @@ When an asserted object tries to send or receive an event of an unregistered typ
 
 Asserted objects send events with the `send()` method and receive events with the `receive()` method. To stop receiving events the `disconnect()` method is called.
 
-[ Chat demo using asserted objects](http://jsfiddle.net/5oudbm7g/)
+[ Chat demo using asserted objects](http://jsfiddle.net/rjrvqs52/)
+
+# Syntax
+
+    c(tag, parent, className, text)
+
+The function `c()` creates and adds HTML elements.
+
+Purpose | Example
+--- | ---
+Create a standard element | `c('div')` 
+Create and add element to parent | `c('span', div)`  
+Add already existing element to parent |  `c(span, div)` 
+Create an element with CSS class | `c('img', td, 'my-image-class')`
+Create an element with CSS class and inner HTML | `c('span', td, 'my-text', 'Hello world')`
+Using null for unused parameters | `c('span', null, null, 'Some text')`
+
+***
+
+    o(prototype, ...attribute objects)
+
+The function `o()` creates an object from a prototype object.
+
+Purpose | Example
+--- | ---
+Create object from prototype | `o(Person)` 
+Create object from prototype with attribute | `o(Person, {name:'Joe'})` 
+Define constructor for prototype | `Person.constructor = function() {}`
+Define composite element | `Person.element = topParent`
+
+***
+
+    o(Component)
+
+The `Component` prototype object has methods for sending and receiving custom events.
+
+Purpose | Example
+--- | ---
+Create object | `o(Component)` 
+Send event | `component.updateView('some-event-type', anyObject)`
+Receive events | `component.on('event-type', listenerFunction)`
+Stop receiving events | `component.off(someListenerFunction)`
+
+***
+
+    Assert.register(...registryEntries)
+    registryEntry = [eventType, assertedObject, assertedType]
+
+The method `Assert.register()` registers event types for asserted objects.
+
+Purpose | Example
+--- | ---
+Register to receive events | `['init-app', MyApp, 'receives']` 
+Register to send events | `['open-document', Menu, 'sends']` 
+Register to both receive and send | `['tweet', TweetController, 'io']`
+
+***
+
+    o(Asserted)
+
+The `Asserted` object is the base prototype for asserted objects.
+
+Purpose | Example
+--- | ---
+Send event | `assertedObject.send('user-logged-in', currentUser)`
+Send event with timeout | `viewController.send('show-user-status', userStatus, 1000)`
+Receive events | `userView.receive('show-user-status', userListener)`
+Stop receiving events | `userView.disconnect('show-user-status', userListener)`
 
 # Licensing
 
