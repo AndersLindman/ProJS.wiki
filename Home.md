@@ -167,11 +167,36 @@ Events in ProJS can be any JavaScript type or object. In the color picker exampl
 
 [Demo of the color picker component](http://jsfiddle.net/aq4hjcp0/)
 
-# Event hub
+# Asserted objects
 
-The `Hub` component decouples components from each other. Instead of each component having to know about other components and elements it can send and receive events directly to and from the `Hub`. For example a message list can listen to `chat-message` events from the `Hub` and other components can send `chat-message` events to the `Hub`.
+When many event types and objects are used in an application, asserted objects make it easier to manage how objects and event types are connected to each other. An asserted object only needs to communicate with other asserted objects via events, without having any knowledge about the other asserted objects. This decouples asserted objects from each other.
 
-[Chat demo using the event hub](http://jsfiddle.net/1v4op6Ln/)
+Asserted objects in ProJS inherit the `Asserted` prototype object. Event types and asserted objects are registered with the `Assert.register()` method together with assertion types `'sends'`, `’receives’` or `'io'`. The `'io'` type asserts that an object both receives and sends the specified event type. The arguments for `Assert.register()` are arrays in the form `[eventType, assertedObject, assertionType]`.
+
+Example:
+
+    // Asserted prototype objects
+    ChatPanel = o(Asserted);
+    MessageList = o(Asserted);
+    ChatController = o(Asserted);
+    
+    // Register event types and asserted objects
+    Assert.register(
+        ['focus-chat', ChatPanel, 'receives'],
+        ['chat-message', ChatPanel, 'sends'],
+        ['chat-message', MessageList, 'receives'],
+        ['chat-message', ChatController, 'io']);
+    
+    // Asserted object instantiation
+    var chatPanel = o(ChatPanel);
+    // Add asserted object to the app
+    c(chatPanel, app);
+
+When an asserted object tries to send or receive an event of an unregistered type an exception is thrown. This prevents asserted objects from sending or receiving events of wrong types.
+
+Asserted objects send events with the `send()` method and receive events with the `receive()` method. To stop receiving events the `disconnect()` method is called.
+
+[ Chat demo using asserted objects](http://jsfiddle.net/5oudbm7g/)
 
 # Licensing
 
