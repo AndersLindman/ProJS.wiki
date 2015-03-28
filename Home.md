@@ -196,7 +196,9 @@ When an asserted object tries to send or receive an event of an unregistered typ
 
 Asserted objects send events with the `send()` method and receive events with the `receive()` method. To stop receiving events the `disconnect()` method is called.
 
-[ Chat demo using asserted objects](http://jsfiddle.net/rjrvqs52/)
+Inherited asserted objects are allowed to send and received events according to the assertion types registered by their prototypes. If for example object `Employee` inherits from an asserted prototype object `Person` then it can send and receive events registered for `Person`.
+
+[ Chat demo using asserted objects](http://jsfiddle.net/nmrspqj0/)
 
 # Syntax
 
