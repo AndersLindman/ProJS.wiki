@@ -235,6 +235,27 @@ The server is instantiated by:
 
 The value of `uri` is used for all Ajax calls.
 
+# App container
+
+The `App` object is a prototype for an application container. This allows the whole application to be contained within a single global instance variable. Objects are added to the application with the `add()` method.
+
+    window.app = o(App);
+    app.add(o(MyComponent));
+
+The `element` parameter defaults to adding a `div` to `document.body` with CSS class name `app` (.app). The `element` argument can be specified to override the default behavior: 
+
+    (function(ns) {
+        var app = o(App, {element:rootElement});
+        var testComponent = o(MyComponent);
+        app.add(testComponent);
+        app.add(o(Server, {uri:'/test'}));
+        ns.app = app;
+    })(this);
+
+
+
+
+
 # Syntax
 
     c(tag, parent, className, text)
@@ -312,6 +333,17 @@ Purpose | Example
 --- | ---
 Send data to web server | `this.ajax('add-user', userData);` 
 Receive data from web server | `this.ajax('get-user', userId);` 
+
+***
+
+    o(App, {element:rootElement})
+
+The `App` object is a container for all objects in the application.
+
+Purpose | Example
+--- | ---
+Create app container | `app = o(App);` 
+Add component to the app | `app.add(component);` 
 
 # Licensing
 
