@@ -269,7 +269,7 @@ Stop receiving events | `userView.disconnect('show-user-status', userListener)`
 
 # Ajax event server
 
-The `Server` object sends and receives events to and from an Ajax server and acts as an ordinary asserted object.
+The `Server` object sends and receives events to and from an Ajax web server and acts as an ordinary asserted object.
 
 Application code is added to the `Server.constructor` function, such as:
 
