@@ -196,6 +196,8 @@ When an asserted object tries to send or receive an event of an unregistered typ
 
 Asserted objects send events with the `send()` method and receive events with the `receive()` method. To stop receiving events the `disconnect()` method is called.
 
+Asserted event names are restricted to contain only `a-z`, `0-9` and dashes `-`. An asserted event name must begin with a letter and cannot end with a dash, only contain lowercase letters, only one dash between words and cannot end with a dash. An example of a valid asserted event name is `valid-event-name` while `Invalid--event-name-` is invalid.
+
 Inherited asserted objects are allowed to send and received events according to the assertion types registered by their prototypes. If for example object `Employee` inherits from an asserted prototype object `Person` then it can send and receive events registered for `Person`.
 
 [ Chat demo using asserted objects](http://jsfiddle.net/nmrspqj0/)
